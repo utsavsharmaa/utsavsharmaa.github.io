@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sukoon · App prototype</title>
+  <meta name="description" content="A clickable prototype of Sukoon, a private first step for men's mental health. Concept project by Utsav Sharma.">
+  <meta name="theme-color" content="#f5f7f9">
+  <link rel="icon" href="assets/img/feel_h.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <aside class="stage-info">
+      <h1>Sukoon;</h1>
+      <p>A clickable prototype of the Sukoon app: a private first step for men who feel they should handle it alone.</p>
+      <p>Tap through it like a phone. Everything works without an account, and nothing you type leaves this page.</p>
+      <div class="jump">
+        <button data-jump="welcome">1 · Getting started</button>
+        <button data-jump="home">2 · Check in</button>
+        <button data-jump="assess">3 · Anxiety self-assessment</button>
+        <button data-jump="feed">4 · Safe Feed</button>
+        <button data-jump="support">5 · Support groups</button>
+        <button data-jump="experts">6 · Experts and booking</button>
+        <button data-jump="chats">7 · Chat and Sukoon AI</button>
+        <button data-jump="help">8 · Get help now</button>
+        <button data-jump="profile">9 · Profile and privacy</button>
+      </div>
+      <p class="fine">Concept project. Names, counts and times are sample data. Sukoon is not a real service and not an emergency service. In India, call Tele-MANAS 14416 or 112.</p>
+    </aside>
+    <div class="phone">
+      <div class="island"></div>
+      <div class="screen-host" id="screen-host"></div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
