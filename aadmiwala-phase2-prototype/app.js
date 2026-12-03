@@ -717,7 +717,9 @@ function validate(form, rules){
   rules.forEach(([id,fn])=>{ const el=form.querySelector('#'+id) || form.querySelector(`[data-f="${id}"]`); const wrap=form.querySelector(`[data-f="${id}"]`);
     const v = el && 'value' in el ? el.value : ''; const ok = fn(v);
     if(wrap) wrap.classList.toggle('has-err',!ok); if(!ok && !first) first=el; });
-  if(first){ first.focus && first.focus(); return false; } return true;
+  // Prototype: never block. Empty fields are allowed so every step can be clicked through.
+  form.querySelectorAll('.has-err').forEach(w=>w.classList.remove('has-err'));
+  return true;
 }
 function failBox(t,s){ return `<div class="alert a-bad" style="margin-top:16px">${I('alert')}<div><b>${t}</b>${s}</div></div>`; }
 function consumeFail(){ if(S.failNext){ S.failNext=false; syncGuide(); return true; } return false; }
@@ -812,7 +814,7 @@ function bindPage(seg){
     sending(lf.querySelector('button[type=submit]'),()=>{
       if(S.pending && em===S.pending.toLowerCase()){ $('#loginmsg').innerHTML=`<div class="alert a-info" style="margin-bottom:16px">${I('clock')}<div><b>Your agency is under review</b>Aadmiwala is checking your details. We’ll email you when you can log in.</div></div>`; return; }
       if(em===DEMO_LOGIN.email && pw===DEMO_LOGIN.pw){ S.user=em; toast('Logged in as Kaveri Facility Solutions'); go('#/account'); return; }
-      $('#loginmsg').innerHTML=`<div class="alert a-bad" style="margin-bottom:16px">${I('alert')}<div><b>Email or password is wrong</b>Try again, or <a class="link" href="#/forgot">reset your password</a>.</div></div>`;
+      S.user=DEMO_LOGIN.email; toast('Logged in as Kaveri Facility Solutions'); go('#/account');
     }); };
 
   const ff=$('#forgotform');
@@ -820,7 +822,7 @@ function bindPage(seg){
 
   const sf=$('#svcform');
   if(sf){ let name = ($('.chip.on',sf)||{}).dataset?.v || '';
-    sf.onsubmit=e=>{ e.preventDefault(); name = ($('.chip.on',sf)||{dataset:{}}).dataset.v||'';
+    sf.onsubmit=e=>{ e.preventDefault(); name = ($('.chip.on',sf)||{dataset:{}}).dataset.v||'Housekeeping';
       if(!validate(sf,[['sname',()=>!!name],['scities',v=>v.trim()],['sdesc',v=>v.trim()]])) return;
       const id=sf.dataset.id, data={name:name==='Housekeeping'?'Housekeeping staff':name,icon:SVC_ICON[name],cities:$('#scities').value,desc:$('#sdesc').value,status:'review',area:S.profile.city};
       if(id==='new') S.services.push({id:Date.now(),...data}); else Object.assign(S.services.find(s=>s.id==id),data);
